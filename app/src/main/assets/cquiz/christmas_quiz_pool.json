@@ -1,0 +1,334 @@
+{
+    "question": [
+        {
+            "id": "question_01",
+            "question": "In welche Stadt wurde der Engel Gabriel zu Maria gesandt?",
+            "answers": [
+                "Jerusalem",
+                "Nazareth",
+                "Bethlehem",
+                "Jericho"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_02",
+            "question": "Wie hieß der Mann, mit dem Maria verlobt war?",
+            "answers": [
+                "Josef",
+                "Zacharias",
+                "Simeon",
+                "Herodes"
+            ],
+            "correctAnswerIndex": 0
+        },
+        {
+            "id": "question_03",
+            "question": "Aus welchem Königshaus stammte Josef?",
+            "answers": [
+                "Aus dem Haus Salomos",
+                "Aus dem Haus Davids",
+                "Aus dem Haus Sauls",
+                "Aus dem Haus Levis"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_04",
+            "question": "Welchen Namen sollte Maria ihrem Sohn geben?",
+            "answers": [
+                "Johannes",
+                "Immanuel",
+                "Jesus",
+                "Samuel"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_05",
+            "question": "Was kündigte der Engel über Jesus an?",
+            "answers": [
+                "Er werde ein großer Händler",
+                "Er werde Sohn des Höchsten genannt",
+                "Er werde Priester in Jerusalem",
+                "Er werde in Ägypten König"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_06",
+            "question": "Wer sollte nach den Worten des Engels über Maria kommen?",
+            "answers": [
+                "Der Heilige Geist",
+                "Ein römischer Bote",
+                "Der Hohepriester",
+                "Ein Stern"
+            ],
+            "correctAnswerIndex": 0
+        },
+        {
+            "id": "question_07",
+            "question": "Welche Verwandte Marias erwartete ebenfalls ein Kind?",
+            "answers": [
+                "Marta",
+                "Elisabeth",
+                "Salome",
+                "Hanna"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_08",
+            "question": "In welchem Schwangerschaftsmonat war Elisabeth laut Engel?",
+            "answers": [
+                "Im dritten",
+                "Im vierten",
+                "Im sechsten",
+                "Im neunten"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_09",
+            "question": "Wie reagierte das Kind in Elisabeths Leib auf Marias Gruß?",
+            "answers": [
+                "Es wurde ruhig",
+                "Es bewegte sich vor Freude",
+                "Es schlief ein",
+                "Es begann zu weinen"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_10",
+            "question": "Wie lange blieb Maria ungefähr bei Elisabeth?",
+            "answers": [
+                "Eine Woche",
+                "Einen Monat",
+                "Drei Monate",
+                "Ein Jahr"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_11",
+            "question": "Wer ordnete die Volkszählung an?",
+            "answers": [
+                "Kaiser Augustus",
+                "König David",
+                "Pontius Pilatus",
+                "Kaiser Nero"
+            ],
+            "correctAnswerIndex": 0
+        },
+        {
+            "id": "question_12",
+            "question": "Warum reiste Josef nach Bethlehem?",
+            "answers": [
+                "Er wollte dort arbeiten",
+                "Er stammte aus dem Haus Davids und musste sich dort registrieren lassen",
+                "Er besuchte den Tempel",
+                "Er floh vor Herodes"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_13",
+            "question": "Wo wurde Jesus nach seiner Geburt hingelegt?",
+            "answers": [
+                "In ein königliches Bett",
+                "In eine Krippe",
+                "Auf einen Altar",
+                "In einen Korb"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_14",
+            "question": "Warum wurde Jesus in eine Krippe gelegt?",
+            "answers": [
+                "Weil Maria allein war",
+                "Weil kein Platz in einer Unterkunft war",
+                "Weil die Hirten darum baten",
+                "Weil es römisches Gesetz war"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_15",
+            "question": "Wer erhielt auf dem Feld die Nachricht von Jesu Geburt?",
+            "answers": [
+                "Fischer",
+                "Soldaten",
+                "Hirten",
+                "Schriftgelehrte"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_16",
+            "question": "Welches Zeichen nannte der Engel den Hirten?",
+            "answers": [
+                "Ein Kind mit einer Krone",
+                "Ein Kind in Windeln in einer Krippe",
+                "Ein heller Stern über Jerusalem",
+                "Ein geöffneter Tempel"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_17",
+            "question": "Was tat Maria mit den Worten über das Kind?",
+            "answers": [
+                "Sie schrieb sie dem Kaiser",
+                "Sie vergaß sie",
+                "Sie bewahrte sie in ihrem Herzen",
+                "Sie erzählte sie Herodes"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_18",
+            "question": "Wie erfuhr Josef, dass er Maria nicht verlassen sollte?",
+            "answers": [
+                "Durch einen Traum mit einem Engel",
+                "Durch einen Brief",
+                "Durch die Hirten",
+                "Durch Herodes"
+            ],
+            "correctAnswerIndex": 0
+        },
+        {
+            "id": "question_19",
+            "question": "Welche Bedeutung wird dem Namen Jesus zugeschrieben?",
+            "answers": [
+                "Er wird sein Volk von den Sünden retten",
+                "Er wird das Land vergrößern",
+                "Er wird den Tempel bauen",
+                "Er wird über Rom herrschen"
+            ],
+            "correctAnswerIndex": 0
+        },
+        {
+            "id": "question_20",
+            "question": "Was bedeutet der Name Immanuel?",
+            "answers": [
+                "Gott ist König",
+                "Gott mit uns",
+                "Der Herr rettet",
+                "Friede auf Erden"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_21",
+            "question": "Woher kamen die Sterndeuter?",
+            "answers": [
+                "Aus dem Osten",
+                "Aus Rom",
+                "Aus Ägypten",
+                "Aus Galiläa"
+            ],
+            "correctAnswerIndex": 0
+        },
+        {
+            "id": "question_22",
+            "question": "Welche Geschenke brachten die Sterndeuter?",
+            "answers": [
+                "Silber, Brot und Wein",
+                "Gold, Weihrauch und Myrrhe",
+                "Gold, Öl und Salz",
+                "Weihrauch, Stoff und Getreide"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_23",
+            "question": "In welches Land floh Josef mit Maria und Jesus?",
+            "answers": [
+                "Syrien",
+                "Griechenland",
+                "Ägypten",
+                "Italien"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_24",
+            "question": "An welchem Datum findet die Jahresabschlussfeier von Arvato Systems statt?",
+            "answers": [
+                "17. Dezember 2026",
+                "18. Dezember 2026",
+                "25. Dezember 2026",
+                "28. Dezember 2026"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_25",
+            "question": "Um wie viel Uhr beginnt die Jahresabschlussfeier im Bielefelder Lokschuppen?",
+            "answers": [
+                "17:00 Uhr",
+                "18:30 Uhr",
+                "18:00 Uhr",
+                "20:30 Uhr"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_26",
+            "question": "Wo findet die Jahresabschlussfeier des Standortes Gütersloh statt?",
+            "answers": [
+                "Skylobby, Gütersloh",
+                "LENKWERK, Bielefeld",
+                "Lokschuppen, Bielefeld ",
+                "Kapelle, Schloss Holte-Stukenbrock"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_27",
+            "question": "Was steht bei der Jahresabschlussfeier auf dem Programm?",
+            "answers": [
+                "Lichtershow",
+                "Ansprache von Matthias Moeller",
+                "Feuerwerk",
+                "Künstlerische Darbietung"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_28",
+            "question": "Wann findet 'Naschen für den guten Zweck' in Gütersloh statt?",
+            "answers": [
+                "9. Dezember 2026",
+                "15. Dezember 2026",
+                "17. Dezember 2026",
+                "18. Dezember 2026"
+            ],
+            "correctAnswerIndex": 2
+        },
+        {
+            "id": "question_29",
+            "question": "Was wird 2026 bei der Aktion Naschen für den guten Zweck in Gütersloh ausschließlich angeboten?",
+            "answers": [
+                "Kuchen",
+                "Waffeln",
+                "Lebkuchen",
+                "Stollen"
+            ],
+            "correctAnswerIndex": 1
+        },
+        {
+            "id": "question_30",
+            "question": "Welches Dienstjubiläum feiert Thomas Sowa am 28. Dezember 2026?",
+            "answers": [
+                "10 Jahre",
+                "15 Jahre",
+                "20 Jahre",
+                "25 Jahre"
+            ],
+            "correctAnswerIndex": 3
+        }
+    ]
+}

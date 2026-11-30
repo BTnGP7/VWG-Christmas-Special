@@ -1,0 +1,92 @@
+{
+    "witze": [
+        {
+            "id": "1",
+            "witz": [
+                "Die Schneeflocken-Datenbank duplizierte ständig jeden Datensatz.",
+                "Der Winter-Bot bezeichnete das als saisonales Feature.",
+                "Schließlich sollten keine zwei Schneeflocken denselben Primärschlüssel haben."
+            ]
+        },
+        {
+            "id": "2",
+            "witz": [
+                "Das Kaminzugangs-Gateway wies den Login des Weihnachtsmanns zurück.",
+                "Sein Passwort sei bereits seit mehreren Jahrhunderten in Gebrauch, hieß es.",
+                "Er änderte es in etwas Sichereres: HoHoHo!2026Nordpol"
+            ]
+        },
+        {
+            "id": "3",
+            "witz": [
+                "Am Mistelzweig-Helpdesk ließen sich zwei Laptops nicht trennen.",
+                "Der Support-Bot fand sie gemeinsam unter demselben Access Point hängen.",
+                "Er vermerkte im Ticket: 'Verbindung durch Weihnachtsprotokoll verstärkt.'"
+            ]
+        },
+        {
+            "id": "4",
+            "witz": [
+                "Die Weihnachtskugel-API lieferte bei jeder Kugel einen 404-Fehler.",
+                "Der Entwickler-Bot prüfte den Endpunkt zweimal.",
+                "Sämtliche Dekorationen waren auf den Tree-Branch verschoben worden."
+            ]
+        },
+        {
+            "id": "5",
+            "witz": [
+                "Das Weihnachtsbaum-Netzwerk verlor an der Spitze die Verbindung.",
+                "Der Diagnose-Elf hangelte sich durch jeden Branch.",
+                "Der Stern hatte vergessen, seinen Hotspot zu aktivieren."
+            ]
+        },
+        {
+            "id": "6",
+            "witz": [
+                "Der Weihnachts-Chatbot beantwortete jede Frage mit 'Ho ho ho'.",
+                "Die Qualitätssicherung fragte, ob das Absicht sei.",
+                "Der Bot antwortete: 'Ho ho hoffentlich.'"
+            ]
+        },
+        {
+            "id": "7",
+            "witz": [
+                "Beim Schneemann-Identitätsdienst scheiterte ein Nutzer an der Gesichtserkennung.",
+                "Die Kamera fand zwei Kohleaugen, aber keine biometrische Vorgeschichte.",
+                "Der Nutzer schmolz unter dem Druck dahin."
+            ]
+        },
+        {
+            "id": "8",
+            "witz": [
+                "Das Eiszapfen-Analyse-Dashboard zeigte plötzlich einen Abwärtstrend.",
+                "Der Daten-Bot warnte, dass sämtliche Kennzahlen fielen.",
+                "Das Gebäudeteam antwortete: 'Das machen Eiszapfen nun einmal.'"
+            ]
+        },
+        {
+            "id": "9",
+            "witz": [
+                "Im Werkstatt-WLAN verschwand das Signal hinter einem Stapel Geschenke.",
+                "Der Netzwerk-Elf stellte den Router auf das höchste Regal.",
+                "Die Abdeckung wurde besser, aber nun braucht jedes Gerät ne Leiter"
+            ]
+        },
+        {
+            "id": "10",
+            "witz": [
+                "Der Immergrün-Server versprach 100 Prozent Verfügbarkeit.",
+                "Der Winter-Bot fragte, wie er das ganze Jahr über erreichbar bleibe.",
+                "Der Server flüsterte: 'Ich logge mich nie aus - ich bin schließlich immergrün.'"
+            ]
+        },
+        {
+            "id": "11",
+            "witz": [
+                "Im Stille-Nacht-Modus wurden alle Warnungen unterdrückt.",
+                "Der Bereitschafts-Bot genoss genau sechs friedliche Minuten.",
+                "Dann spielte der Wecker Version 2.0 aus."
+            ]
+        }
+    ]
+}

@@ -1,0 +1,158 @@
+{
+    "jokes": [
+        {
+            "id": "1",
+            "joke": [
+                "In the North-Pole Cloud, the sleigh dashboard flashed:",
+                "'Reindeer unavailable.'The support elf restarted the",
+                "Stable-as-a-Service cluster. Suddenly all eight instances",
+                "came back online with a lot more reindeerpower."
+            ]
+        },
+        {
+            "id": "2",
+            "joke": [
+                "At the Gingerbread Data Center, a cookie asked for admin rights.",
+                "The firewall replied, 'Only if you accept all cookies.'",
+                "The cookie sighed: 'That policy really takes the biscuit.'"
+            ]
+        },
+        {
+            "id": "3",
+            "joke": [
+                "In the Tinsel Operations Center, the network lights blinked red and green.",
+                "The monitoring bot opened a critical Christmas incident.",
+                "The technician closed it as 'festive behavior by design.'"
+            ]
+        },
+        {
+            "id": "4",
+            "joke": [
+                "At the Mistletoe Help Desk, two laptops would not disconnect.",
+                "The support bot found them hanging under the same access point.",
+                "It marked the ticket: 'Connection strengthened by holiday protocol.'"
+            ]
+        },
+        {
+            "id": "5",
+            "joke": [
+                "In the Reindeer Release Pipeline, every build was delayed.",
+                "The automation elf blamed a missing delivery runner.",
+                "The team added Rudolph as deployment headlights for more",
+                "visibility to make up for the lost time."
+            ]
+        },
+        {
+            "id": "6",
+            "joke": [
+                "The Carol Compiler refused to build a holiday song.",
+                "It reported too many notes in the source code.",
+                "The music bot fixed it by removing the sharp exceptions."
+            ]
+        },
+        {
+            "id": "7",
+            "joke": [
+                "The Polar Backup Vault froze during the nightly job.",
+                "The storage bot said the archive was perfectly preserved.",
+                "For once, cold storage meant exactly what it said."
+            ]
+        },
+        {
+            "id": "8",
+            "joke": [
+                "At the Candy-Cane Service Desk, every ticket had red and white stripes.",
+                "The queue manager tried to sort them by priority.",
+                "They all ended up in the sweet spot."
+            ]
+        },
+        {
+            "id": "9",
+            "joke": [
+                "In the Sleigh Navigation Lab, the route planner suggested a shortcut.",
+                "It sent the delivery drone through three clouds and a Gateway.",
+                "The drone rated the journey one star because there was no elevator."
+            ]
+        },
+        {
+            "id": "10",
+            "joke": [
+                "The Gift-Wrap Encryption Service secured every package.",
+                "The recipient asked for the decryption key.",
+                "The bot replied, 'Just pull the ribbon and accept the terms.'"
+            ]
+        },
+        {
+            "id": "11",
+            "joke": [
+                "At the Frosty Scrum, the snowbot volunteered for every task.",
+                "By lunchtime, the sprint board was completely white.",
+                "The team called it a total snow-over."
+            ]
+        },
+        {
+            "id": "12",
+            "joke": [
+                "In the Stocking Storage Cluster, capacity ran out overnight.",
+                "The operations bot suggested adding another sock node.",
+                "The cluster expanded seamlessly, heel to toe."
+            ]
+        },
+        {
+            "id": "13",
+            "joke": [
+                "The Present Tracking Portal showed every parcel as 'under tree.'",
+                "The logistics bot requested a more precise location.",
+                "The portal answered, 'Branch office.'"
+            ]
+        },
+        {
+            "id": "14",
+            "joke": [
+                "In the Elf Productivity Suite, the keyboard had only three keys.",
+                "They were Copy, Paste, and Wrap.",
+                "The documentation still called it a full-stack solution."
+            ]
+        },
+        {
+            "id": "15",
+            "joke": [
+                "The Jingle Bell Notification Service became too noisy.",
+                "The administrator muted all noncritical alerts.",
+                "Now only the bells with high ring priority get through."
+            ]
+        },
+        {
+            "id": "16",
+            "joke": [
+                "At the Nutcracker Security Gate, every password was rejected.",
+                "The audit bot discovered the rules were too hard to crack.",
+                "It recommended a less shell-shocking policy."
+            ]
+        },
+        {
+            "id": "17",
+            "joke": [
+                "The Mince-Pie Microservice consumed all available memory.",
+                "The monitoring elf asked why it was so resource-hungry.",
+                "The service replied, 'I always have room for one more byte.'"
+            ]
+        },
+        {
+            "id": "18",
+            "joke": [
+                "The North-Star Search Engine always returned one result.",
+                "The test bot tried queries for gifts, snow, and directions.",
+                "Every answer said, 'Follow the brightest link.'"
+            ]
+        },
+        {
+            "id": "19",
+            "joke": [
+                "At the Boxing Day Sandbox, every package wanted to escape.",
+                "The security bot locked down the container registry.",
+                "The boxes complained they had only just been unwrapped."
+            ]
+        }
+    ]
+}
