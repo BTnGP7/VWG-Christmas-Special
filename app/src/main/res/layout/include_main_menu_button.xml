@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Shared "back to main menu" button. Every feature layout must include it. -->
+<com.google.android.material.button.MaterialButton xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/feature_main_menu_button"
+    style="@style/Widget.VWGChristmasSpecial.FeatureMainMenuButton"
+    android:text="@string/feature_main_menu_button" />

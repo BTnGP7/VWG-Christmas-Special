@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main_menu_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/m_background" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingTop="64dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="16dp">
+
+        <TextView
+            android:id="@+id/main_menu_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="@string/main_menu_title"
+            android:textColor="@color/asy_dark_blue"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/main_menu_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:accessibilityLiveRegion="polite"
+            android:visibility="gone"
+            android:textColor="@color/black_1"
+            android:textSize="18sp" />
+
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:columnCount="@integer/main_menu_columns">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/main_menu_stories"
+                style="@style/Widget.VWGChristmasSpecial.MainMenuButton"
+                android:text="@string/main_menu_stories"
+                app:icon="@drawable/mm_christmas_stories_icon" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/main_menu_quiz"
+                style="@style/Widget.VWGChristmasSpecial.MainMenuButton"
+                android:text="@string/main_menu_quiz"
+                app:icon="@drawable/mm_christmas_quiz_icon" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/main_menu_jokes"
+                style="@style/Widget.VWGChristmasSpecial.MainMenuButton"
+                android:text="@string/main_menu_jokes"
+                app:icon="@drawable/mm_christmas_jokes_icon" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/main_menu_moves"
+                style="@style/Widget.VWGChristmasSpecial.MainMenuButton"
+                android:text="@string/main_menu_moves"
+                app:icon="@drawable/mm_moves_icon" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/main_menu_infofeier"
+                style="@style/Widget.VWGChristmasSpecial.MainMenuButton"
+                android:layout_columnSpan="2"
+                android:text="@string/main_menu_infofeier"
+                app:icon="@drawable/mm_jahresabschlussfeier_icon" />
+        </GridLayout>
+    </LinearLayout>
+    </ScrollView>
+</FrameLayout>

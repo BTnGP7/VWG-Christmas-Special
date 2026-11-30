@@ -19,6 +19,11 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Pepper QiSDK is published only in the Aldebaran repository.
+        maven {
+            url = uri("https://android.aldebaran.com/sdk/maven")
+            content { includeGroup("com.aldebaran") }
+        }
     }
 }
 
