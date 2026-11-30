@@ -12,4 +12,14 @@
     <string name="main_menu_infofeier">Jahresabschlussfeier</string>
     <string name="feature_main_menu_button">Zurück zum Hauptmenü</string>
     <string name="feature_destination_pending">Diese Funktion ist noch nicht verfügbar.</string>
+    <string name="stories_loading">Geschichten werden geladen …</string>
+    <string name="stories_choose">Welche Geschichte möchtest du hören?</string>
+    <string name="stories_retry">Geschichten erneut laden</string>
+    <string name="stories_load_failed">Diese Geschichten konnten nicht geladen werden: %1$s</string>
+    <string name="stories_focus_required">Pepper ist noch nicht bereit. Sobald die Roboterverbindung verfügbar ist, kannst du eine Geschichte auswählen.</string>
+    <string name="stories_preparing">Pepper bereitet die Geschichte vor …</string>
+    <string name="stories_progress">Abschnitt %1$d von %2$d</string>
+    <string name="stories_interrupted">Das Vorlesen wurde unterbrochen. Du kannst eine Geschichte neu auswählen oder zum Hauptmenü zurückkehren.</string>
+    <string name="stories_speech_failed">Pepper konnte die Geschichte nicht weiter vorlesen. Bitte wähle sie erneut aus oder kehre zum Hauptmenü zurück.</string>
+    <string name="stories_another">Möchtest du noch eine Geschichte hören? Wähle eine Geschichte aus. Über das Hauptmenü kannst du auch die anderen Angebote entdecken.</string>
 </resources>

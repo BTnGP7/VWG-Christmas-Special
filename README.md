@@ -3,8 +3,8 @@
 The app opens the main menu and requests Pepper's robot focus through QiSDK
 1.7.5 (`com.aldebaran:qisdk`, downloaded from the Aldebaran Maven repository
 configured in `settings.gradle.kts`). Five large German buttons open the registered
-stories, quiz, jokes, movement and event-information destinations. These destinations
-remain placeholders; their feature contents are not implemented yet.
+stories, quiz, jokes, movement and event-information destinations. Christmas stories
+are implemented; the other destinations remain placeholders.
 
 The menu displays `R.drawable.m_background` in a viewport-filling `centerCrop`
 ImageView: aspect ratio is preserved and excess edges may be cropped. Readable,
@@ -38,9 +38,35 @@ the whole app session and shows either the main menu or exactly one feature
 fragment (`mainmenu.FeatureFragment`). All robot actions run through
 `mainmenu.PepperSession`, which executes them one at a time off the main
 thread and cancels them when a feature is closed or the robot focus is lost.
-All five feature destinations are registered in `mainmenu.Feature` as empty
-Fragments in their respective packages. The menu routes to these existing
-destinations without implementing their contents.
+All five feature destinations are registered in `mainmenu.Feature` as
+Fragments in their respective packages.
+
+### Christmas stories
+
+`cstories.ChristmasStoriesFragment` loads the three JSON files under
+`app\src\main\assets\cstories` with `AssetManager` on a cancellable worker.
+Each file requires its matching nonempty `id`, a nonempty `title`,
+`paragraphs` (or `lines`) containing nonempty strings, and the verified
+`iconDrawable` name. Invalid/missing assets are logged and reported in German;
+valid stories remain available, with a reload button for failures.
+The three existing icons live in `drawable-nodpi` to avoid density enlargement.
+
+A tap starts German speech only with foreground robot focus. Paragraphs are
+spoken exactly in JSON order, one at a time through `PepperSession.runAction`.
+QiSDK's speech-start event updates the displayed paragraph. After completion,
+the story menu returns and Pepper asks about another story and mentions the
+main menu. The main-menu button and Android Back use shared cancellation.
+Focus loss or backgrounding cancels narration; recreation reloads selection
+data but does not restart speech. No tested animation assets are packaged,
+so narration disables automatic body language and adds no joint trajectories.
+
+The existing story text is preserved, including line-like paragraph breaks
+and the unfinished sentence in `der_besondere_besuch.json`; editorial corrections
+are not inferred. Device tests are in
+`app\src\androidTest\java\com\example\vwg_christmas_special\cstories`.
+On physical Pepper, verify paragraph/speech synchronization, rapid taps,
+cancellation during preparation and narration, focus loss/regain, recreation,
+and the closing question.
 
 ### Cancellation contract
 
