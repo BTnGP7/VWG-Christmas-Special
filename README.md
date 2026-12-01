@@ -4,8 +4,8 @@ The app opens the main menu and requests Pepper's robot focus through QiSDK
 1.7.5 (`com.aldebaran:qisdk`, downloaded from the Aldebaran Maven repository
 configured in `settings.gradle.kts`). Six large German buttons open the registered
 stories, quiz, jokes, movement, event-information and music destinations. The
-Christmas quiz, jokes and music are implemented; the other destinations
-remain placeholders.
+Christmas quiz, jokes, moves video and music are implemented; the other
+destinations remain placeholders.
 
 The menu displays `R.drawable.m_background` in a viewport-filling `centerCrop`
 ImageView: aspect ratio is preserved and excess edges may be cropped. Readable,
@@ -85,6 +85,39 @@ bypass or guess it.
 stopping the app release it and cancel the timers. Music is never resumed: a
 screen that was interrupted, including one that was recreated, returns to the
 menu instead of restarting the song. The screen stays on during playback.
+
+### Moves
+
+Each visit plays the next move in a fixed order: decorating a Christmas tree
+(`R.raw.moves_pepper_decorating`), rocking a child to sleep
+(`R.raw.moves_pepper_rocking_into_sleep`), calculating last year's revenue
+(`R.raw.moves_pepper_calculating`), then decorating again. The index of the
+next move is stored in `SharedPreferences` when a move starts, so the rotation
+continues after an app restart. A missing or invalid stored index restarts at
+decorating. A missing video resource shows an error instead of crashing.
+
+The video fills the screen on an opaque black background, without
+`R.drawable.m_background`. `VideoView` keeps the aspect ratio, so the
+differently proportioned clips are letterboxed, never stretched. The system
+bars are hidden and the screen stays awake during playback; both are restored
+and the player is released when playback ends, fails or is cancelled.
+**Zurück zum Hauptmenü** stays visible and cancels everything immediately.
+A recreated view (for example after rotation) does not restart the clip or
+advance the rotation; it shows **Erneut abspielen** to replay the same move.
+
+Pepper's movement goes through `moves.MovementController`: `start` returns
+`false` when nothing can run and otherwise reports completion once on the main
+thread; `cancel` stops it. The feature returns to the main menu when both video
+and movement have finished. No Pepper animation resources exist in this project,
+so `DisabledMovementController` is used: the video plays alone and Pepper does
+not move.
+
+Required assets before movement can be enabled: three Pepper animations
+(QiSDK `AnimationBuilder`/`AnimateBuilder`, for example `.qra` files in
+`res/raw`), one per move and each matching its roughly five-second video
+(decorating a tree, rocking a child, calculating annual revenue), created and
+tested on the robot. Then implement a `MovementController` with
+`PepperSession.runAction` and use it in `MoveFragment`.
 
 ## Architecture
 
