@@ -4,7 +4,7 @@ The app opens the main menu and requests Pepper's robot focus through QiSDK
 1.7.5 (`com.aldebaran:qisdk`, downloaded from the Aldebaran Maven repository
 configured in `settings.gradle.kts`). Six large German buttons open the registered
 stories, quiz, jokes, movement, event-information and music destinations. The
-Christmas quiz and the Christmas music are implemented; the other destinations
+Christmas quiz, jokes and music are implemented; the other destinations
 remain placeholders.
 
 The menu displays `R.drawable.m_background` in a viewport-filling `centerCrop`
@@ -46,6 +46,18 @@ briefly instead. Correct answers use visual and spoken feedback; a cheering
 animation is deferred until a tested one is available. The score stays on
 screen for five seconds after result speech ends. **Abbrechen** exits immediately.
 Interrupted feedback can be advanced with **Weiter** without scoring again.
+
+### Christmas jokes
+
+**Deutsch** and **English** open a joke from `cjokes/witze_de.json` or
+`cjokes/jokes_en.json`, respectively. The tablet displays the complete text and
+Pepper reads it in the chosen language. Each language remembers its last five
+jokes across app restarts. If every joke is recent, the least recently used one
+is selected, so consecutive repeats are possible only with a single valid joke.
+
+The app returns to the main menu three seconds after speech finishes.
+**Zurück zum Hauptmenü** or Android Back cancels playback and the pending return.
+If Pepper cannot speak, the joke stays on screen to read until the user exits.
 
 ### Christmas music
 
