@@ -5,6 +5,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
@@ -17,6 +18,10 @@ class MainMenuFragment : Fragment(R.layout.fragment_main_menu) {
         ViewModelProvider(requireActivity())[MainMenuViewModel::class.java]
     }
     private val handler = Handler(Looper.getMainLooper())
+
+    // Separate from [handler]: stopMenuWork() clears every callback of that one, even on focus changes.
+    private val tapHandler = Handler(Looper.getMainLooper())
+    private var musicButtonTaps: DoubleTapClickListener? = null
     private var observer: HumanPresenceObserver? = null
     private var menuSpeechActive = false
     private val host: FeatureHost
@@ -46,6 +51,21 @@ class MainMenuFragment : Fragment(R.layout.fragment_main_menu) {
         FEATURE_BUTTONS.forEach { (buttonId, feature) ->
             view.findViewById<View>(buttonId).setOnClickListener { host.openFeature(feature) }
         }
+        // One tap opens the music; two taps open the hidden music instead, never both.
+        val musicTaps = DoubleTapClickListener(
+            scheduler = DoubleTapClickListener.TapScheduler(::scheduleTap),
+            windowMs = (ViewConfiguration.getDoubleTapTimeout() + ViewConfiguration.getTapTimeout()).toLong(),
+            onSingleTap = { host.openFeature(Feature.MUSIC) },
+            onDoubleTap = { host.openFeature(Feature.HIDDEN_MUSIC) },
+        )
+        musicButtonTaps = musicTaps
+        view.findViewById<View>(R.id.main_menu_music).setOnClickListener(musicTaps)
+    }
+
+    private fun scheduleTap(delayMs: Long, action: () -> Unit): () -> Unit {
+        val task = Runnable { action() }
+        tapHandler.postDelayed(task, delayMs)
+        return { tapHandler.removeCallbacks(task) }
     }
 
     override fun onResume() {
@@ -55,8 +75,15 @@ class MainMenuFragment : Fragment(R.layout.fragment_main_menu) {
 
     override fun onPause() {
         host.pepperSession.removeFocusListener(focusListener)
+        musicButtonTaps?.cancelPending()
         stopMenuWork()
         super.onPause()
+    }
+
+    override fun onDestroyView() {
+        musicButtonTaps?.cancelPending()
+        musicButtonTaps = null
+        super.onDestroyView()
     }
 
     /** Retry only pending menu speech; an occupied action lane is never cancelled by a greeting. */

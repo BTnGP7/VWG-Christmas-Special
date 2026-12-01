@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cmusic_playing_description">Weihnachtsmusik wird abgespielt</string>
+    <string name="cmusic_playback_failed">Die Musik kann gerade nicht abgespielt werden.</string>
+    <string name="cmusic_password_prompt">Bitte Passwort eingeben</string>
+    <string name="cmusic_password_submit">Bestätigen</string>
+    <string name="cmusic_password_error">Das Passwort ist nicht korrekt. Bitte versuche es erneut.</string>
+    <string name="cmusic_password_locked">Zu viele falsche Versuche.</string>
+</resources>

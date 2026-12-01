@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name">VWG-Christmas-Special</string>
     <string name="main_menu_title">Hauptmenü</string>
-    <string name="main_menu_introduction">Willkommen zu unserem Weihnachtsspecial! Du kannst Weihnachtsgeschichten hören, beim Weihnachtsquiz mitmachen, Weihnachtswitze auswählen, Bewegungen entdecken oder dich über die Jahresabschlussfeier informieren. Tippe auf die gewünschte Schaltfläche.</string>
+    <string name="main_menu_introduction">Willkommen zu unserem Weihnachtsspecial! Du kannst Weihnachtsgeschichten hören, beim Weihnachtsquiz mitmachen, Weihnachtswitze auswählen, Bewegungen entdecken, dich über die Jahresabschlussfeier informieren oder Weihnachtsmusik hören. Tippe auf die gewünschte Schaltfläche.</string>
     <string name="main_menu_greeting">Hallo und herzlich willkommen! Schön, dass du da bist. Wähle im Hauptmenü aus, was du mit mir erleben möchtest.</string>
     <string name="main_menu_detection_failed">Die Personenerkennung ist momentan nicht verfügbar. Du kannst das Menü weiterhin benutzen.</string>
     <string name="main_menu_speech_failed">Pepper konnte gerade nicht sprechen. Du kannst das Menü weiterhin benutzen.</string>
@@ -10,6 +10,7 @@
     <string name="main_menu_jokes">Weihnachtswitze</string>
     <string name="main_menu_moves">Bewegungen</string>
     <string name="main_menu_infofeier">Jahresabschlussfeier</string>
+    <string name="main_menu_music">Weihnachtsmusik</string>
     <string name="feature_main_menu_button">Zurück zum Hauptmenü</string>
     <string name="feature_destination_pending">Diese Funktion ist noch nicht verfügbar.</string>
 </resources>

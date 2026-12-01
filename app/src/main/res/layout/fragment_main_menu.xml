@@ -82,9 +82,14 @@
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/main_menu_infofeier"
                 style="@style/Widget.VWGChristmasSpecial.MainMenuButton"
-                android:layout_columnSpan="2"
                 android:text="@string/main_menu_infofeier"
                 app:icon="@drawable/mm_jahresabschlussfeier_icon" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/main_menu_music"
+                style="@style/Widget.VWGChristmasSpecial.MainMenuButton"
+                android:text="@string/main_menu_music"
+                app:icon="@drawable/mm_christmas_music_icon" />
         </GridLayout>
     </LinearLayout>
     </ScrollView>

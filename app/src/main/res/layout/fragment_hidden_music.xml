@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/m_background" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <!-- Password entry. It is hidden for good once the password was accepted. -->
+                <LinearLayout
+                    android:id="@+id/cmusic_password_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/cmusic_password_prompt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:labelFor="@+id/cmusic_password_input"
+                        android:text="@string/cmusic_password_prompt"
+                        android:textColor="@color/asy_dark_blue"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <!-- No password toggle, no autofill and no saved state: the text must never be shown or kept. -->
+                    <EditText
+                        android:id="@+id/cmusic_password_input"
+                        android:layout_width="320dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/cmusic_input_background"
+                        android:imeOptions="actionDone|flagNoExtractUi"
+                        android:importantForAutofill="no"
+                        android:inputType="textPassword"
+                        android:minHeight="56dp"
+                        android:padding="12dp"
+                        android:saveEnabled="false"
+                        android:textColor="@color/black_1"
+                        android:textSize="24sp" />
+
+                    <TextView
+                        android:id="@+id/cmusic_password_error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:gravity="center"
+                        android:text="@string/cmusic_password_error"
+                        android:textColor="@color/red_1"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/cmusic_password_submit"
+                        style="@style/Widget.VWGChristmasSpecial.FeatureMainMenuButton"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/cmusic_password_submit"
+                        app:backgroundTint="@color/asy_light_blue" />
+                </LinearLayout>
+
+                <!-- Shown instead of the password entry while the hidden song plays. -->
+                <LinearLayout
+                    android:id="@+id/cmusic_hidden_playing_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/cmusic_hidden_icon"
+                        android:layout_width="360dp"
+                        android:layout_height="360dp"
+                        android:contentDescription="@string/cmusic_playing_description"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/cm_glow_of_the_christmas_tree_icon" />
+
+                    <TextView
+                        android:id="@+id/cmusic_status"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:gravity="center"
+                        android:textColor="@color/red_1"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <include layout="@layout/include_main_menu_button" />
+    </LinearLayout>
+</FrameLayout>

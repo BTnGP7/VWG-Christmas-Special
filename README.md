@@ -2,9 +2,10 @@
 
 The app opens the main menu and requests Pepper's robot focus through QiSDK
 1.7.5 (`com.aldebaran:qisdk`, downloaded from the Aldebaran Maven repository
-configured in `settings.gradle.kts`). Five large German buttons open the registered
-stories, quiz, jokes, movement and event-information destinations. Only the
-Christmas quiz is implemented; the other destinations remain placeholders.
+configured in `settings.gradle.kts`). Six large German buttons open the registered
+stories, quiz, jokes, movement, event-information and music destinations. The
+Christmas quiz and the Christmas music are implemented; the other destinations
+remain placeholders.
 
 The menu displays `R.drawable.m_background` in a viewport-filling `centerCrop`
 ImageView: aspect ratio is preserved and excess edges may be cropped. Readable,
@@ -12,7 +13,7 @@ high-contrast buttons sit over the image in a scrollable, tablet-adaptive grid.
 
 ### Menu speech and greetings
 
-The first active menu with foreground robot focus introduces all five choices.
+The first active menu with foreground robot focus introduces all six choices.
 The introduction is marked when accepted, not on completion, so an interrupted
 introduction is not replayed on configuration changes or returning from a feature.
 An Activity-scoped `MainMenuViewModel` retains this state and saves the introduction
@@ -46,6 +47,33 @@ animation is deferred until a tested one is available. The score stays on
 screen for five seconds after result speech ends. **Abbrechen** exits immediately.
 Interrupted feedback can be advanced with **Weiter** without scoring again.
 
+### Christmas music
+
+**Weihnachtsmusik** plays a clip of one of five songs from `assets/cmusic`,
+chosen at random. The clip starts at a random position that leaves room for the
+whole clip and stops after at most 14 seconds; two seconds later the app returns
+to the menu. The screen shows `cm_playing_icon` with the song title. Artists are
+not known yet: set `MusicTrack.artist` in `cmusic.MusicCatalog` and an artist
+line appears below the title.
+
+A **double tap** on the music button opens a hidden password screen instead.
+`mainmenu.DoubleTapClickListener` holds every first tap back for the double-tap
+window (about 0.4 s), so one gesture opens only one of the two screens; the
+normal music therefore starts that much later. Three wrong passwords return to
+the menu, and reopening the hidden music grants three attempts again. The
+correct password plays the complete `cm_glow_of_the_christmas_tree.mp3` once,
+from the start and without a time limit, and the app returns to the menu two
+seconds after it ends. `cmusic.PasswordGate` stores only a SHA-256 digest of the
+password, which is never logged and is cleared from the field. This is a local
+access gate, not a security boundary: anyone who can inspect the APK can still
+bypass or guess it.
+
+`cmusic.TrackPlayer` owns one `MediaPlayer` per screen and registers it with
+`FeatureWork`, so **Zurück zum Hauptmenü**, Android Back, focus loss and
+stopping the app release it and cancel the timers. Music is never resumed: a
+screen that was interrupted, including one that was recreated, returns to the
+menu instead of restarting the song. The screen stays on during playback.
+
 ## Architecture
 
 `mainmenu.MainMenuActivity` is the only Activity. It holds the robot focus for
@@ -53,8 +81,8 @@ the whole app session and shows either the main menu or exactly one feature
 fragment (`mainmenu.FeatureFragment`). All robot actions run through
 `mainmenu.PepperSession`, which executes them one at a time off the main
 thread and cancels them when a feature is closed or the robot focus is lost.
-All five feature destinations are registered in `mainmenu.Feature` as
-Fragments in their respective packages.
+All six menu destinations and the hidden music screen are registered in
+`mainmenu.Feature` as Fragments in their respective packages.
 
 ### Cancellation contract
 

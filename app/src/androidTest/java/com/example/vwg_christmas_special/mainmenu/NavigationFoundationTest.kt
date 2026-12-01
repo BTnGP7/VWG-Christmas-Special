@@ -6,6 +6,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ViewModelProvider
 import com.example.vwg_christmas_special.R
+import com.example.vwg_christmas_special.cmusic.ChristmasMusicFragment
+import com.example.vwg_christmas_special.cmusic.HiddenMusicFragment
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -133,5 +135,88 @@ class NavigationFoundationTest {
             session.release()
             assertFalse(session.say("Darf nicht gesprochen werden"))
         }
+    }
+
+    /** A single tap on the music button must wait out the double-tap window before opening the music. */
+    @Test
+    fun musicSingleTapOpensTheNormalMusicOnlyAfterTheDoubleTapWindow() {
+        ActivityScenario.launch(MainMenuActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                activity.findViewById<android.view.View>(R.id.main_menu_music).performClick()
+                assertTrue(currentDestination(activity) is MainMenuFragment)
+            }
+            waitForDoubleTapWindow()
+            scenario.onActivity { activity ->
+                assertTrue(currentDestination(activity) is ChristmasMusicFragment)
+                assertEquals(1, activity.supportFragmentManager.backStackEntryCount)
+                activity.returnToMainMenu()
+                assertTrue(currentDestination(activity) is MainMenuFragment)
+            }
+        }
+    }
+
+    /** A double tap opens the hidden music alone; the held-back single tap must not open the music too. */
+    @Test
+    fun musicDoubleTapOpensOnlyTheHiddenMusic() {
+        ActivityScenario.launch(MainMenuActivity::class.java).use { scenario ->
+            scenario.onActivity { activity ->
+                val button = activity.findViewById<android.view.View>(R.id.main_menu_music)
+                button.performClick()
+                button.performClick()
+                assertTrue(currentDestination(activity) is HiddenMusicFragment)
+            }
+            waitForDoubleTapWindow()
+            scenario.onActivity { activity ->
+                assertTrue(currentDestination(activity) is HiddenMusicFragment)
+                assertEquals(1, activity.supportFragmentManager.backStackEntryCount)
+                activity.returnToMainMenu()
+            }
+        }
+    }
+
+    /** Three wrong passwords return to the menu; reopening the hidden music grants three attempts again. */
+    @Test
+    fun hiddenMusicAllowsThreeAttemptsAndResetsWhenReopened() {
+        ActivityScenario.launch(MainMenuActivity::class.java).use { scenario ->
+            scenario.onActivity { it.openFeature(Feature.HIDDEN_MUSIC) }
+            repeat(2) {
+                scenario.onActivity { activity ->
+                    submitWrongPassword(activity)
+                    assertTrue(currentDestination(activity) is HiddenMusicFragment)
+                }
+            }
+            scenario.onActivity { activity ->
+                submitWrongPassword(activity)
+                assertTrue(currentDestination(activity) is MainMenuFragment)
+                activity.openFeature(Feature.HIDDEN_MUSIC)
+                assertTrue(currentDestination(activity) is HiddenMusicFragment)
+            }
+            repeat(2) {
+                scenario.onActivity { activity ->
+                    submitWrongPassword(activity)
+                    assertTrue(currentDestination(activity) is HiddenMusicFragment)
+                }
+            }
+            scenario.onActivity { it.returnToMainMenu() }
+        }
+    }
+
+    private fun currentDestination(activity: MainMenuActivity) =
+        activity.supportFragmentManager.findFragmentById(R.id.main_container)
+
+    private fun submitWrongPassword(activity: MainMenuActivity) {
+        val screen = currentDestination(activity)!!.requireView()
+        screen.findViewById<android.widget.EditText>(R.id.cmusic_password_input).setText(WRONG_PASSWORD)
+        screen.findViewById<android.view.View>(R.id.cmusic_password_submit).performClick()
+    }
+
+    private fun waitForDoubleTapWindow() {
+        Thread.sleep(DOUBLE_TAP_WAIT_MS)
+        InstrumentationRegistry.getInstrumentation().waitForIdleSync()
+    }
+
+    private companion object {
+        const val WRONG_PASSWORD = "falsches Passwort"
+        const val DOUBLE_TAP_WAIT_MS = 1_000L
     }
 }
