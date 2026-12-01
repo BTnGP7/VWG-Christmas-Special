@@ -162,7 +162,7 @@ A **double tap** on the music button opens a hidden password screen instead.
 window (about 0.4 s), so one gesture opens only one of the two screens; the
 normal music therefore starts that much later. Three wrong passwords return to
 the menu, and reopening the hidden music grants three attempts again. The
-correct password plays the complete `cm_glow_of_the_christmas_tree.mp3` once,
+correct password plays the complete `cm_glow_of_the_Christmas_Tree.mp3` once,
 from the start and without a time limit, and the app returns to the menu two
 seconds after it ends. `cmusic.PasswordGate` stores only a SHA-256 digest of the
 password, which is never logged and is cleared from the field. This is a local

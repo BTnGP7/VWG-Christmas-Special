@@ -35,7 +35,7 @@ internal object MusicCatalog {
         MusicTrack(
             R.string.cmusic_title_rocking_around_the_christmas_tree,
             null,
-            "cmusic/cm_rockin_around_the_christmas_tree.mp3",
+            "cmusic/cm_rocking_around_the_christmas_tree.mp3",
         ),
     )
 
@@ -43,7 +43,7 @@ internal object MusicCatalog {
     val hiddenTrack = MusicTrack(
         R.string.cmusic_title_glow_of_the_christmas_tree,
         null,
-        "cmusic/cm_glow_of_the_christmas_tree.mp3",
+        "cmusic/cm_glow_of_the_Christmas_Tree.mp3",
     )
 
     /** Draws one of [tracks] with equal probability; there is no cooldown between visits. */
