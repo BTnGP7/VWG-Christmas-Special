@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Spoken as one German text, in this order. -->
+    <string-array name="infofeier_explanation">
+        <item>Die Feier findet am 18. Dezember ab 18 Uhr im Lokschuppen in Bielefeld statt.</item>
+        <item>Die Teilnehmenden sollen ihren Betriebsausweis mit Lichtbild und den Einladungs-QR-Code mitbringen.</item>
+        <item>Auf dem Flyer werden die verschiedenen Parkmöglichkeiten angezeigt.</item>
+        <item>Über den QR-Code sind weitere Informationen verfügbar.</item>
+    </string-array>
+    <string name="infofeier_loading">Der Flyer wird geladen …</string>
+    <string name="infofeier_unavailable">Der Flyer kann gerade nicht angezeigt werden.</string>
+    <!-- A page number, not a quantity, so no plural forms apply. -->
+    <string name="infofeier_page_description" tools:ignore="PluralsCandidate">Flyer zur Jahresabschlussfeier, Seite %1$d von %2$d</string>
+</resources>

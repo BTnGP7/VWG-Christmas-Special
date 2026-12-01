@@ -4,8 +4,8 @@ The app opens the main menu and requests Pepper's robot focus through QiSDK
 1.7.5 (`com.aldebaran:qisdk`, downloaded from the Aldebaran Maven repository
 configured in `settings.gradle.kts`). Six large German buttons open the registered
 stories, quiz, jokes, movement, event-information and music destinations. The
-Christmas quiz, jokes, moves video and music are implemented; the other
-destinations remain placeholders.
+Christmas quiz, jokes, moves video, Jahresabschlussfeier and music are
+implemented; the other destinations remain placeholders.
 
 The menu displays `R.drawable.m_background` in a viewport-filling `centerCrop`
 ImageView: aspect ratio is preserved and excess edges may be cropped. Readable,
@@ -118,6 +118,35 @@ Required assets before movement can be enabled: three Pepper animations
 (decorating a tree, rocking a child, calculating annual revenue), created and
 tested on the robot. Then implement a `MovementController` with
 `PepperSession.runAction` and use it in `MoveFragment`.
+
+### Jahresabschlussfeier
+
+The screen shows the bundled flyer `infofeier/if_flyer.pdf` fullscreen with the
+platform `android.graphics.pdf.PdfRenderer` (API 21+; minSdk is 23, compileSdk 37).
+**No dependency was added**, the app size does not change and no external PDF
+application is needed. Each page is rendered off the UI thread at the largest size
+that fits the window without distortion and shown with `FIT_CENTER` below the control
+bar, so the A4 landscape flyer is letterboxed rather than stretched. `PdfRenderer`
+needs a seekable file, so the asset is copied to a private temporary file that is
+deleted as soon as rendering ends.
+
+The layout has an opaque background (never `R.drawable.m_background`), hides the
+system bars and keeps the display on while it is open. The **Zurück zum Hauptmenü**
+button sits in a bar above the PDF. If the flyer cannot be rendered, a German
+message is shown instead; the speech and the timer are not affected.
+
+Pepper speaks the four sentences of `infofeier_explanation` as one German text, only
+once robot focus is available. When the speech has ended (completed or failed), the
+flyer stays visible for 60 seconds and the screen then returns to the main menu.
+Without robot focus nothing is spoken and no timer starts, so the flyer stays until
+the button is used. Exactly one run exists per freshly opened screen. A recreated
+screen (configuration change or process death), focus loss and backgrounding never
+start the speech or another 60-second timer, and a cancelled run never restarts.
+The button and Back stop the speech and the timer, remove the page views, interrupt
+any rendering that is still running and return to the main menu immediately.
+
+Physical Pepper checks are still needed for PDF fidelity on the Android 6 tablet and
+for real speech, focus and cancellation.
 
 ## Architecture
 
