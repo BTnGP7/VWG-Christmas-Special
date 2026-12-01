@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="move_interrupted">Die Wiedergabe wurde unterbrochen.</string>
+    <string name="move_video_failed">Das Video kann nicht abgespielt werden.</string>
+    <string name="move_replay">Erneut abspielen</string>
+</resources>

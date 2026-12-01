@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Opaque black: fullscreen video covers the window background and is letterboxed on it.
+     The overdraw is intended: the shared host theme keeps m_background for all other screens. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/black_1"
+    tools:ignore="Overdraw">
+
+    <!-- VideoView keeps the video's aspect ratio inside match_parent bounds; gravity centers it. -->
+    <VideoView
+        android:id="@+id/move_video"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="center" />
+
+    <TextView
+        android:id="@+id/move_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:accessibilityLiveRegion="polite"
+        android:background="@color/black_2"
+        android:gravity="center"
+        android:padding="16dp"
+        android:textColor="@color/white_1"
+        android:textSize="24sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_margin="16dp"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/move_replay"
+            style="@style/Widget.VWGChristmasSpecial.FeatureMainMenuButton"
+            android:layout_marginBottom="8dp"
+            android:text="@string/move_replay"
+            android:visibility="gone" />
+
+        <include layout="@layout/include_main_menu_button" />
+    </LinearLayout>
+</FrameLayout>
