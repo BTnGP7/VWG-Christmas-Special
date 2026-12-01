@@ -3,9 +3,9 @@
 The app opens the main menu and requests Pepper's robot focus through QiSDK
 1.7.5 (`com.aldebaran:qisdk`, downloaded from the Aldebaran Maven repository
 configured in `settings.gradle.kts`). Six large German buttons open the registered
-stories, quiz, jokes, movement, event-information and music destinations. The
-Christmas quiz, jokes, moves video, Jahresabschlussfeier and music are
-implemented; the other destinations remain placeholders.
+stories, quiz, jokes, movement, event-information and music destinations. All six
+are implemented; the sections below list the Pepper animations that are still
+missing.
 
 The menu displays `R.drawable.m_background` in a viewport-filling `centerCrop`
 ImageView: aspect ratio is preserved and excess edges may be cropped. Readable,
@@ -31,6 +31,33 @@ interrupting speech, animation or movement. Pending greetings wait until idle an
 are discarded when the area becomes empty or the menu loses visibility/focus.
 Menu exit removes awareness listeners, delayed callbacks and active menu speech.
 Detection/speech failures are logged and shown in German without disabling buttons.
+
+### Christmas stories
+
+`cstories.ChristmasStoriesFragment` loads the three JSON files under
+`app/src/main/assets/cstories` with `AssetManager` on a cancellable worker.
+Each file requires its matching nonempty `id`, a nonempty `title`,
+`paragraphs` (or `lines`) containing nonempty strings, and the verified
+`iconDrawable` name. Invalid/missing assets are logged and reported in German;
+valid stories remain available, with a reload button for failures.
+The three existing icons live in `drawable-nodpi` to avoid density enlargement.
+
+A tap starts German speech only with foreground robot focus. Paragraphs are
+spoken exactly in JSON order, one at a time through `PepperSession.runAction`.
+QiSDK's speech-start event updates the displayed paragraph. After completion,
+the story menu returns and Pepper asks about another story and mentions the
+main menu. The main-menu button and Android Back use shared cancellation.
+Focus loss or backgrounding cancels narration; recreation reloads selection
+data but does not restart speech. No tested animation assets are packaged,
+so narration disables automatic body language and adds no joint trajectories.
+
+The existing story text is preserved, including line-like paragraph breaks
+and the unfinished sentence in `der_besondere_besuch.json`; editorial corrections
+are not inferred. Device tests are in
+`app/src/androidTest/java/com/example/vwg_christmas_special/cstories`.
+On physical Pepper, verify paragraph/speech synchronization, rapid taps,
+cancellation during preparation and narration, focus loss/regain, recreation,
+and the closing question.
 
 ### Christmas quiz
 
@@ -58,33 +85,6 @@ is selected, so consecutive repeats are possible only with a single valid joke.
 The app returns to the main menu three seconds after speech finishes.
 **Zurück zum Hauptmenü** or Android Back cancels playback and the pending return.
 If Pepper cannot speak, the joke stays on screen to read until the user exits.
-
-### Christmas music
-
-**Weihnachtsmusik** plays a clip of one of five songs from `assets/cmusic`,
-chosen at random. The clip starts at a random position that leaves room for the
-whole clip and stops after at most 14 seconds; two seconds later the app returns
-to the menu. The screen shows `cm_playing_icon` with the song title. Artists are
-not known yet: set `MusicTrack.artist` in `cmusic.MusicCatalog` and an artist
-line appears below the title.
-
-A **double tap** on the music button opens a hidden password screen instead.
-`mainmenu.DoubleTapClickListener` holds every first tap back for the double-tap
-window (about 0.4 s), so one gesture opens only one of the two screens; the
-normal music therefore starts that much later. Three wrong passwords return to
-the menu, and reopening the hidden music grants three attempts again. The
-correct password plays the complete `cm_glow_of_the_christmas_tree.mp3` once,
-from the start and without a time limit, and the app returns to the menu two
-seconds after it ends. `cmusic.PasswordGate` stores only a SHA-256 digest of the
-password, which is never logged and is cleared from the field. This is a local
-access gate, not a security boundary: anyone who can inspect the APK can still
-bypass or guess it.
-
-`cmusic.TrackPlayer` owns one `MediaPlayer` per screen and registers it with
-`FeatureWork`, so **Zurück zum Hauptmenü**, Android Back, focus loss and
-stopping the app release it and cancel the timers. Music is never resumed: a
-screen that was interrupted, including one that was recreated, returns to the
-menu instead of restarting the song. The screen stays on during playback.
 
 ### Moves
 
@@ -147,6 +147,33 @@ any rendering that is still running and return to the main menu immediately.
 
 Physical Pepper checks are still needed for PDF fidelity on the Android 6 tablet and
 for real speech, focus and cancellation.
+
+### Christmas music
+
+**Weihnachtsmusik** plays a clip of one of five songs from `assets/cmusic`,
+chosen at random. The clip starts at a random position that leaves room for the
+whole clip and stops after at most 14 seconds; two seconds later the app returns
+to the menu. The screen shows `cm_playing_icon` with the song title. Artists are
+not known yet: set `MusicTrack.artist` in `cmusic.MusicCatalog` and an artist
+line appears below the title.
+
+A **double tap** on the music button opens a hidden password screen instead.
+`mainmenu.DoubleTapClickListener` holds every first tap back for the double-tap
+window (about 0.4 s), so one gesture opens only one of the two screens; the
+normal music therefore starts that much later. Three wrong passwords return to
+the menu, and reopening the hidden music grants three attempts again. The
+correct password plays the complete `cm_glow_of_the_christmas_tree.mp3` once,
+from the start and without a time limit, and the app returns to the menu two
+seconds after it ends. `cmusic.PasswordGate` stores only a SHA-256 digest of the
+password, which is never logged and is cleared from the field. This is a local
+access gate, not a security boundary: anyone who can inspect the APK can still
+bypass or guess it.
+
+`cmusic.TrackPlayer` owns one `MediaPlayer` per screen and registers it with
+`FeatureWork`, so **Zurück zum Hauptmenü**, Android Back, focus loss and
+stopping the app release it and cancel the timers. Music is never resumed: a
+screen that was interrupted, including one that was recreated, returns to the
+menu instead of restarting the song. The screen stays on during playback.
 
 ## Architecture
 
