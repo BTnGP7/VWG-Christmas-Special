@@ -9,8 +9,8 @@ import com.example.vwg_christmas_special.infofeier.JahresabschlussfeierFragment
 import com.example.vwg_christmas_special.moves.MoveFragment
 
 /**
- * Registered menu destinations. Their contents remain placeholders until implemented separately.
- * [HIDDEN_MUSIC] has no menu button of its own: it is opened by double-tapping the music button.
+ * Registered destinations: one per main-menu button, each a [FeatureFragment] shown in the single
+ * Activity. [HIDDEN_MUSIC] has no menu button of its own: it is opened by double-tapping the music button.
  */
 enum class Feature(
     val createFragment: () -> FeatureFragment,

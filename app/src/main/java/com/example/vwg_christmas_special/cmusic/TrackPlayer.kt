@@ -86,7 +86,7 @@ internal class TrackPlayer(
             }
             val durationMs = mediaPlayer.duration
             val startMs = randomClipStartMs(durationMs, clipLengthMs, random)
-            Log.i(TAG, "Clip of '${track.title}' starts at $startMs ms of $durationMs ms")
+            Log.i(TAG, "Clip of ${track.assetPath} starts at $startMs ms of $durationMs ms")
             if (startMs > 0) mediaPlayer.seekTo(startMs)
             mediaPlayer.start()
             work.postDelayed(clipLengthMs.toLong()) { finish(PlaybackEnd.TIME_LIMIT, onEnd) }

@@ -6,4 +6,10 @@
     <string name="cmusic_password_submit">Bestätigen</string>
     <string name="cmusic_password_error">Das Passwort ist nicht korrekt. Bitte versuche es erneut.</string>
     <string name="cmusic_password_locked">Zu viele falsche Versuche.</string>
+    <string name="cmusic_title_all_i_want_for_christmas">All I want for Christmas</string>
+    <string name="cmusic_title_in_der_weihnachtsbaeckerei">In der Weihnachtsbäckerei</string>
+    <string name="cmusic_title_marys_boy_child">Marys Boy Child</string>
+    <string name="cmusic_title_o_du_froehliche">O du Fröhliche</string>
+    <string name="cmusic_title_rocking_around_the_christmas_tree">Rocking around the Christmas Tree</string>
+    <string name="cmusic_title_glow_of_the_christmas_tree">Glow of the Christmas Tree</string>
 </resources>

@@ -1,14 +1,17 @@
 package com.example.vwg_christmas_special.cmusic
 
+import androidx.annotation.StringRes
+import com.example.vwg_christmas_special.R
 import kotlin.random.Random
 
 /**
- * A song bundled in `assets/cmusic`. [artist] is shown below the title when it is known; the
- * requirements name titles only, so no artist is set yet.
+ * A song bundled in `assets/cmusic`. [title] and [artist] are string resources so that all
+ * user-visible text lives in `res/values/cmusic.xml`. [artist] is shown below the title when it is
+ * set; the requirements name titles only, so no artist is set yet.
  */
 data class MusicTrack(
-    val title: String,
-    val artist: String?,
+    @param:StringRes val title: Int,
+    @param:StringRes val artist: Int?,
     val assetPath: String,
 )
 
@@ -17,12 +20,20 @@ internal object MusicCatalog {
 
     /** Songs of the normal feature; one of them is drawn at random for every visit. */
     val tracks: List<MusicTrack> = listOf(
-        MusicTrack("All I want for Christmas", null, "cmusic/cm_all_i_want_for_Christmas_is_you.mp3"),
-        MusicTrack("In der Weihnachtsbäckerei", null, "cmusic/cm_in_der_weihnachtsbäckerei.mp3"),
-        MusicTrack("Marys Boy Child", null, "cmusic/cm_marys_boy_child.mp3"),
-        MusicTrack("O du Fröhliche", null, "cmusic/cm_o_du_fröhliche.mp3"),
         MusicTrack(
-            "Rocking around the Christmas Tree",
+            R.string.cmusic_title_all_i_want_for_christmas,
+            null,
+            "cmusic/cm_all_i_want_for_Christmas_is_you.mp3",
+        ),
+        MusicTrack(
+            R.string.cmusic_title_in_der_weihnachtsbaeckerei,
+            null,
+            "cmusic/cm_in_der_weihnachtsbäckerei.mp3",
+        ),
+        MusicTrack(R.string.cmusic_title_marys_boy_child, null, "cmusic/cm_marys_boy_child.mp3"),
+        MusicTrack(R.string.cmusic_title_o_du_froehliche, null, "cmusic/cm_o_du_fröhliche.mp3"),
+        MusicTrack(
+            R.string.cmusic_title_rocking_around_the_christmas_tree,
             null,
             "cmusic/cm_rockin_around_the_christmas_tree.mp3",
         ),
@@ -30,7 +41,7 @@ internal object MusicCatalog {
 
     /** Song behind the password gate. It is deliberately not part of [tracks]. */
     val hiddenTrack = MusicTrack(
-        "Glow of the Christmas Tree",
+        R.string.cmusic_title_glow_of_the_christmas_tree,
         null,
         "cmusic/cm_glow_of_the_christmas_tree.mp3",
     )

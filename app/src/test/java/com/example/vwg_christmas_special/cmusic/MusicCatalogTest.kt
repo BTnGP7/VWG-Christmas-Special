@@ -1,5 +1,7 @@
 package com.example.vwg_christmas_special.cmusic
 
+import androidx.annotation.StringRes
+import com.example.vwg_christmas_special.R
 import java.io.File
 import kotlin.random.Random
 import org.junit.Assert.assertEquals
@@ -11,6 +13,16 @@ class MusicCatalogTest {
     private val assetNames = File("src/main/assets/cmusic").list()?.toSet()
         ?: error("src/main/assets/cmusic not found from ${File("").absolutePath}")
 
+    /** Unit tests have no Android resources, so the text is read from `cmusic.xml` by resource name. */
+    private fun titleText(@StringRes id: Int): String {
+        val name = R.string::class.java.fields.single { it.getInt(null) == id }.name
+        val file = listOf(File("src/main/res/values/cmusic.xml"), File("app/src/main/res/values/cmusic.xml"))
+            .firstOrNull { it.isFile } ?: error("Missing src/main/res/values/cmusic.xml")
+        return Regex("""<string name="$name">(.*?)</string>""")
+            .find(file.readText(Charsets.UTF_8))?.groupValues?.get(1)
+            ?: error("$name is not defined in cmusic.xml")
+    }
+
     @Test
     fun titlesMatchTheRequirementsInOrder() {
         assertEquals(
@@ -21,8 +33,9 @@ class MusicCatalogTest {
                 "O du Fröhliche",
                 "Rocking around the Christmas Tree",
             ),
-            MusicCatalog.tracks.map { it.title },
+            MusicCatalog.tracks.map { titleText(it.title) },
         )
+        assertEquals("Glow of the Christmas Tree", titleText(MusicCatalog.hiddenTrack.title))
     }
 
     @Test

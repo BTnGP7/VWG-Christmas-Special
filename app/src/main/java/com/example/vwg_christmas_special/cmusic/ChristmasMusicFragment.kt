@@ -18,9 +18,9 @@ class ChristmasMusicFragment : MusicPlaybackFragment(
         // A recreated screen does not know its song; the base class sends it back to the menu.
         if (savedInstanceState != null) return
         val track = MusicCatalog.pickRandom()
-        view.findViewById<TextView>(R.id.cmusic_title).text = track.title
+        view.findViewById<TextView>(R.id.cmusic_title).setText(track.title)
         view.findViewById<TextView>(R.id.cmusic_artist).apply {
-            text = track.artist
+            track.artist?.let(::setText)
             isVisible = track.artist != null
         }
         beginPlayback(track, CLIP_LENGTH_MS)

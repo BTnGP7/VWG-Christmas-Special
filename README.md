@@ -154,8 +154,8 @@ for real speech, focus and cancellation.
 chosen at random. The clip starts at a random position that leaves room for the
 whole clip and stops after at most 14 seconds; two seconds later the app returns
 to the menu. The screen shows `cm_playing_icon` with the song title. Artists are
-not known yet: set `MusicTrack.artist` in `cmusic.MusicCatalog` and an artist
-line appears below the title.
+not known yet: set `MusicTrack.artist` in `cmusic.MusicCatalog` to a string
+resource from `res/values/cmusic.xml` and an artist line appears below the title.
 
 A **double tap** on the music button opens a hidden password screen instead.
 `mainmenu.DoubleTapClickListener` holds every first tap back for the double-tap
