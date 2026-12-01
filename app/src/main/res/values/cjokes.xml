@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cjokes_german">Deutsch</string>
+    <string name="cjokes_english">English</string>
+    <string name="cjokes_no_jokes">Für diese Sprache sind keine Witze verfügbar.</string>
+    <string name="cjokes_no_speech">Pepper kann den Witz gerade nicht vorlesen.</string>
+</resources>
