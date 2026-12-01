@@ -3,8 +3,8 @@
 The app opens the main menu and requests Pepper's robot focus through QiSDK
 1.7.5 (`com.aldebaran:qisdk`, downloaded from the Aldebaran Maven repository
 configured in `settings.gradle.kts`). Five large German buttons open the registered
-stories, quiz, jokes, movement and event-information destinations. These destinations
-remain placeholders; their feature contents are not implemented yet.
+stories, quiz, jokes, movement and event-information destinations. Only the
+Christmas quiz is implemented; the other destinations remain placeholders.
 
 The menu displays `R.drawable.m_background` in a viewport-filling `centerCrop`
 ImageView: aspect ratio is preserved and excess edges may be cropped. Readable,
@@ -31,6 +31,21 @@ are discarded when the area becomes empty or the menu loses visibility/focus.
 Menu exit removes awareness listeners, delayed callbacks and active menu speech.
 Detection/speech failures are logged and shown in German without disabling buttons.
 
+### Christmas quiz
+
+The quiz draws five different questions from `cquiz/christmas_quiz_pool.json`.
+Invalid entries and later duplicate IDs are logged and skipped. If fewer than
+five valid questions remain, the quiz shows an error instead of repeating one.
+Only displayed IDs enter the five-entry cooldown stored in `SharedPreferences`;
+recent questions are eligible only when needed to fill the round.
+
+Each answer locks the buttons. Pepper speaks the feedback before the next
+question appears; if speech is unavailable, the feedback stays on screen
+briefly instead. Correct answers use visual and spoken feedback; a cheering
+animation is deferred until a tested one is available. The score stays on
+screen for five seconds after result speech ends. **Abbrechen** exits immediately.
+Interrupted feedback can be advanced with **Weiter** without scoring again.
+
 ## Architecture
 
 `mainmenu.MainMenuActivity` is the only Activity. It holds the robot focus for
@@ -38,9 +53,8 @@ the whole app session and shows either the main menu or exactly one feature
 fragment (`mainmenu.FeatureFragment`). All robot actions run through
 `mainmenu.PepperSession`, which executes them one at a time off the main
 thread and cancels them when a feature is closed or the robot focus is lost.
-All five feature destinations are registered in `mainmenu.Feature` as empty
-Fragments in their respective packages. The menu routes to these existing
-destinations without implementing their contents.
+All five feature destinations are registered in `mainmenu.Feature` as
+Fragments in their respective packages.
 
 ### Cancellation contract
 
